@@ -1,3 +1,6 @@
+import { numberLab } from './maths.js'
+import { validProblem, operators } from './numbers.js'
+import { faithMenu, guideLesson, surahReader, matchPictures } from './faith.js'
 import { icons } from './icons.js'
 import {
   themes,
@@ -6,9 +9,6 @@ import {
   lab,
   blends,
   languageTasks,
-  prayers,
-  salat,
-  wudu,
   levels,
   order,
   course,
@@ -356,12 +356,7 @@ function home() {
   ]
   const desc = [
     bank.phrases[s.phrase][0],
-    [
-      'Counting & sums',
-      'Number stories',
-      'Adding & taking away',
-      'Maths challenge',
-    ][getLevel('Maths')],
+    tr('＋ − × ÷ · Quiz', '＋ − × ÷ · Kuiz', '＋ − × ÷ · 测验'),
     p.day % 2 ? 'Jom baca' : 'Blend & read',
     {
       lab: 'Little scientist',
@@ -405,6 +400,7 @@ function home() {
      ),
    )
    .join('')}</div>
+ <div class="quick-study">${item('math', 'calculator', tr('Maths lab', 'Makmal matematik', '数学乐园'), tr('1–4 digits · Practice & quizzes', '1–4 digit · Latihan & kuiz', '1–4 位数 · 练习和测验'), 'peach')}${item('faith', 'moon', 'Solat & wuduk', 'Gambar · Arab · Rumi · Maksud', 'lilac')}</div>
  <section class="strip"><div class="row"><span class="pic butter">${icon('speech')}</span><div><h3>${tr('Talk like a classmate', 'Jom berbual', '一起说华语')}</h3><span class="sub">${esc(bank.phrases[s.phrase][0])} · ${esc(bank.phrases[s.phrase][p.lang === 1 ? 2 : 1])}</span></div></div>${go('help', tr('School phrases', 'Ayat di sekolah', '校园用语') + icon('arrow-right'), 'chip')}</section>
  <div class="between gap">${go('weeks', icon('map') + ' ' + tr('My learning path', 'Jadual saya', '学习计划'), 'bare')}<small id="ready">${offline ? icon('cloud-check') + ' Offline ready' : 'This device'}</small></div>`
 }
@@ -509,7 +505,7 @@ const catalogue = [
     'math',
     'calculator',
     'Mathematics',
-    'Sums and word problems',
+    '＋ − × ÷ · Digits & quizzes',
     'Matematik',
     '数学',
   ],
@@ -564,7 +560,23 @@ const catalogue = [
   ],
 ]
 const games = [
+  [
+    'math/quiz',
+    'calculator',
+    'Maths quiz',
+    '＋ − × ÷ · 5–20',
+    'Kuiz matematik',
+    '数学测验',
+  ],
   ['practice', 'headphones', 'Teacher says', 'Match the classroom command'],
+  [
+    'pictures',
+    'moon',
+    'Find the picture',
+    'Wuduk & solat',
+    'Cari gambar',
+    '看图练习',
+  ],
   ['pairs', 'puzzle', 'Hanzi memory', 'Find the matching pairs'],
   ['blend/0', 'train-front', 'Sound train', 'Build a word'],
   ['blend/1', 'book-open', 'Suku kata', 'Gabungkan perkataan'],
@@ -997,15 +1009,7 @@ function daily() {
     if (s.stage === 2 || p.minutes === 30 || getLevel('Mandarin') > 1)
       list.push(() => teacher(s.phrase, advance, true))
     run(list)
-  } else if (slot === 1)
-    run(
-      [0, 1, 2].map(
-        (i) => () =>
-          i === 2 && getLevel('Maths') >= 2
-            ? stretch(s.d, advance)
-            : math(s.d * 3 + i, getLevel('Maths')),
-      ),
-    )
+  } else if (slot === 1) openNumbers(true)
   else if (slot === 2)
     run([
       () => blend(k, s.d >> 1),
@@ -1016,7 +1020,7 @@ function daily() {
       lab: () => experiment(s.lab),
       family: () => family(s.t),
       maze: () => robot(s.t * 2 + s.stage),
-      faith: () => guide(s.t % 2 ? 'solat' : 'wudu', s.week),
+      faith: () => guide(s.t % 2 ? 'solat' : 'wudu'),
       habitat: () => habitat(s.t),
       flag: () => flagQuiz(s.d % 50),
       book: () => readBook(0, s.book, advance),
@@ -1033,6 +1037,63 @@ function daily() {
     }
     run([activities[s.mode]])
   }
+}
+let routeLife = new AbortController()
+function openNumbers(daily = false, quick = null) {
+  numberLab({
+    page,
+    profile: () => p,
+    tr,
+    icon,
+    esc,
+    title,
+    record,
+    save,
+    nav,
+    say,
+    finish,
+    day: session?.d ?? p.day,
+    daily,
+    quick,
+    quiz: mode === 'quiz',
+    returnPath: quick ? 'review' : null,
+    level: getLevel('Maths'),
+    signal: routeLife.signal,
+  })
+}
+function mathsReport(events) {
+  const sets = events
+    .filter((e) => e.kind === 'round')
+    .slice(-10)
+    .reverse()
+  const answers = events.filter(
+    (e) => e.kind === 'quiz' && validProblem(e.mathProblem),
+  )
+  const heading = tr('Maths results', 'Keputusan matematik', '数学成绩')
+  const skills = operators
+    .map((op) => {
+      const group = answers.filter((e) => e.mathProblem.op === op)
+      return group.length
+        ? `<span class="rule required">${op}　${group.filter((e) => e.ok && !e.hint).length} / ${group.length}</span>`
+        : ''
+    })
+    .join('')
+  const rows = sets
+    .map((e) => {
+      const set = answers.filter((a) => a.setId === e.setId)
+      const label =
+        e.skill === 'Maths quiz'
+          ? tr('Quiz', 'Kuiz', '测验')
+          : tr('Practice', 'Latihan', '练习')
+      const ops = operators
+        .filter((op) => set.some((a) => a.mathProblem.op === op))
+        .join(' ')
+      return `<details><summary>${esc(e.date)} · ${label} ${ops} · ${esc(e.item)}</summary>${set.map((a) => `<p>${a.ok ? '✓' : '↻'} ${esc(a.item)} = ${esc(a.expected)} ${!a.ok ? '· ' + tr('Answered', 'Jawapan', '作答') + ' ' + esc(a.response) : ''} ${a.hint ? '· ' + tr('Hint', 'Petunjuk', '提示') : ''}</p>`).join('')}</details>`
+    })
+    .join('')
+  return panel(
+    `<h3>${heading}</h3>${skills ? `<p>${tr('Correct without a hint, including retries', 'Betul tanpa petunjuk, termasuk ulangan', '独立答对，包括重试')}</p>${row(skills)}` : ''}<div class="score-list">${rows || tr('Complete a set to see results.', 'Selesaikan satu set untuk melihat keputusan.', '完成一组练习即可查看成绩。')}</div>`,
+  )
 }
 function math(seed, l, next = advance, pencil = false) {
   const { a, b, op, ans } = pencil
@@ -1300,61 +1361,31 @@ function browse(f, items, start = 0) {
     )
 }
 function faith() {
-  page.innerHTML =
-    title('Jom belajar bersama') +
-    grid(
-      item('guide/wudu', '💧', 'Wuduk', 'Enam rukun wuduk') +
-        item(
-          'guide/solat',
-          'moon',
-          'Solat',
-          'Panduan bersama keluarga',
-          'lilac',
-        ) +
-        '<a class="btn outline" href="alif-ba-ta.html">Alif Ba Ta</a><a class="btn outline" href="surah-doa.html">Doa harian</a>',
-    ) +
-    sub('Surah pendek') +
-    grid(
-      bank.chapters
-        .map(([id, en, ar], i) =>
-          item('quran/' + i, 'book-open', en, ar, colors[i % 5]),
-        )
-        .join(''),
-    ) +
-    `<p class="sub gap">Baca bersama ibu, ayah atau guru. Teks Arab © <a href="https://tanzil.net" target="_blank" rel="noreferrer">Tanzil Project</a> · Uthmani Minimal 1.1 · <a href="world/NOTICES.txt">CC BY 3.0</a></p>`
+  faithMenu({ page, title, icon, grid, item, sub, bank, colors, go })
 }
-function guide(which, n = 0, next = advance) {
-  const list = which === 'wudu' ? wudu : salat
-  let pos = session ? 0 : n % list.length
-  function show() {
-    study(
-      'Bimbingan keluarga',
-      `<h2>${which === 'wudu' ? 'Rukun wuduk' : 'Solat fardu'}</h2>${which === 'solat' ? '<p class="sub">' + prayers.join(' • ') + '</p>' : ''}<div class="object">${which === 'wudu' ? '💧' : '🕌'}</div><p>${pos + 1} / ${list.length}</p><h3>${list[pos]}</h3><p>Ikut contoh ibu atau ayah.</p>${row((pos ? button('prevstep', 'Kembali', 'outline') : '') + button('nextstep', pos === list.length - 1 ? 'Selesai' : 'Seterusnya', 'solid'))}`,
-      'faith',
-    )
-    if (pos)
-      $('[data-do=prevstep]').onclick = () => {
-        pos--
-        show()
-      }
-    $('[data-do=nextstep]').onclick = () => {
-      if (++pos === list.length) {
-        record('Bimbingan keluarga', which, 'observation')
-        next()
-      } else show()
-    }
-  }
-  show()
+function guide(which, next = advance) {
+  guideLesson(
+    {
+      page,
+      title,
+      bank,
+      icon,
+      button,
+      record,
+      save,
+      profile: () => p,
+      daily: !!session,
+    },
+    which,
+    next,
+  )
 }
 function verse(n) {
-  const [id, en, ar, lines] = bank.chapters[n]
-  let v = 0
-  function draw() {
-    study(
-      en,
-      `<h2>${en} · ${ar}</h2><p>Ayat ${v + 1} / ${lines.length}</p><p class="arabic" lang="ar" dir="rtl">${lines[v]}</p>${row(button('prevayah', '←', 'outline', v ? '' : 'disabled') + button('nextayah', v + 1 === lines.length ? 'Selesai' : 'Seterusnya →', 'solid'))}<small>Baca bersama guru atau keluarga. Gunakan rakaman qari pilihan keluarga untuk ayat ini.</small><label class="btn outline">Pilih audio ayat ${v + 1}<input id="localAudio" type="file" accept="audio/*" hidden></label><audio id="recite" controls loop hidden style="width:100%"></audio><small>© Tanzil Project · Uthmani Minimal 1.1 · ${id}:${v + 1}</small>`,
-      'faith',
-    )
+  function localAudio() {
+    if (arabFile) {
+      URL.revokeObjectURL(arabFile)
+      arabFile = null
+    }
     $('#localAudio').onchange = (e) => {
       if (!e.target.files[0]) return
       if (arabFile) URL.revokeObjectURL(arabFile)
@@ -1362,20 +1393,8 @@ function verse(n) {
       $('#recite').src = arabFile
       $('#recite').hidden = false
     }
-    $('[data-do=prevayah]').onclick = () => {
-      if (v > 0) {
-        v--
-        draw()
-      }
-    }
-    $('[data-do=nextayah]').onclick = () => {
-      if (++v === lines.length) {
-        record('Bacaan keluarga', en, 'observation')
-        nav('faith')
-      } else draw()
-    }
   }
-  draw()
+  surahReader({ page, bank, title, record, button, icon, nav, localAudio }, n)
 }
 const country = (v) => v[p.lang + 1]
 async function geography() {
@@ -1728,6 +1747,7 @@ function parent() {
   const report = `<div class="between gap"><h2>${esc(p.name)}’s progress</h2>${button('print', icon('printer') + ' Print report', 'soft')}</div><p>${startDate} – ${endDate} · Last 7 days: ${new Set(p.events.filter((e) => e.date >= shift(today(), -6) && e.kind === 'finish').map((e) => e.date)).size} of ${p.goal} days</p>
  <div class="cards gap">${stats.map(([k, v]) => `<div class="panel"><small>${k}</small><span class="stat">${v}</span></div>`).join('')}</div>
  ${panel(`<h3>Skills over time</h3>${groups.length ? `<div class="scroll"><table><thead><tr><th>Skill</th><th>First try, unaided</th><th>Level</th><th>Review</th></tr></thead><tbody>${groups.map((g) => `<tr><td>${esc(g.skill)}</td><td>${acc(g.all)} (${g.all.length})</td><td>${g.all.length < 5 ? 'Needs more evidence' : g.stage}</td><td>${g.due <= today() ? 'Today' : g.due}</td></tr>`).join('')}</tbody></table></div>` : '<p>Try a listening or maths activity to see first attempts here.</p>'}<small>Activities and adult observations are separate from scored answers. Mastery uses the most recent five questions over multiple days.</small>`)}
+ ${ev.some((e) => e.kind === 'round') ? mathsReport(ev) : ''}
  ${sub('What to practise next')}${grid(
    Array.from({ length: 3 }, (_, i) => {
      let x = review[i]
@@ -2016,6 +2036,8 @@ async function printReady(repair = false) {
   reg.active?.postMessage(repair ? 'repair' : 'verify', [channel.port2])
 }
 async function render() {
+  routeLife.abort()
+  routeLife = new AbortController()
   stopAudio()
   sheet.close()
   if (arabFile) {
@@ -2066,10 +2088,16 @@ async function render() {
         : experiment(n, () => nav('lab')),
     family: () =>
       mode == null ? browse('family', themes) : family(n, () => nav('family')),
-    math: () => math(n, getLevel('Maths'), next('math', n, 400)),
+    math: () => openNumbers(),
+    mathscores: () => {
+      page.innerHTML =
+        title(tr('History', 'Sejarah', '记录'), 'math') + mathsReport(p.events)
+    },
     blend: () => blend(n, k, next('blend/' + n, k, 20)),
     faith,
-    guide: () => guide(mode, 0, () => nav('faith')),
+    pictures: () =>
+      matchPictures({ page, title, bank, button, nav, shuffle, record }),
+    guide: () => guide(mode, () => nav('faith')),
     quran: () => verse(n),
     flag: geography,
     flagquiz: () => flagQuiz(n, next('flagquiz', n, 50)),
@@ -2153,6 +2181,7 @@ document.addEventListener('click', async (e) => {
       break
     case 'profile':
       p = data.profiles.find((q) => q.id === x)
+      data.selected = p.id
       restoreClassic()
       save(false)
       gate = false
@@ -2278,6 +2307,7 @@ document.addEventListener('click', async (e) => {
         .filter(Boolean)
       skills.forEach((k, i) => {
         const v = levels.indexOf($('#lvl' + i).value)
+        if (k === 'Maths' && v !== (p.levels[k] ?? -1)) delete p.numbers
         if (v < 0) delete p.levels[k]
         else p.levels[k] = v
       })
@@ -2502,6 +2532,7 @@ function review() {
       (e) =>
         e.skill.startsWith('Mandarin listening') ||
         e.skill === 'Hanzi recognition' ||
+        validProblem(e.mathProblem) ||
         e.review ||
         e.skill === 'Geography' ||
         e.skill.endsWith('blending'),
@@ -2531,6 +2562,8 @@ function review() {
       (b.onclick = () => {
         let e = rows[Number(b.dataset.retry)],
           next = () => nav('review')
+        if (validProblem(e.mathProblem))
+          return openNumbers(false, e.mathProblem)
         if (e.skill === 'Mandarin listening')
           return teacher(
             bank.phrases.findIndex((v) => v[0] === e.item),

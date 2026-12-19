@@ -22,6 +22,15 @@ def check(pw,name):
         if f.name=='index.html':continue
         t.goto(url+f.name)
         assert t.title() and t.locator('body').inner_text().strip(),f
+        if f.name=='math.html':
+            t.select_option('#operation',value='div')
+            a,b=map(int,re.findall(r'\d+',t.locator('#equation').inner_text()))
+            assert a%b==0 and b>1
+            t.locator('#hintbtn').click()
+            assert 'multiplied' in t.locator('#hint').inner_text()
+            for k in str(a//b):t.locator('[data-key="'+k+'"]').click()
+            t.locator('#check').click()
+            assert 'Correct' in t.locator('#feedback').inner_text()
         if f.name=='geography.html':
             t.wait_for_function("document.querySelector('#flag').naturalWidth > 0")
         assert not errors,(f.name,errors)
@@ -52,6 +61,13 @@ def check(pw,name):
     visit('stretch/0');t.locator('[data-value="¼"]').click();t.locator('.good').wait_for()
     visit('quran/0');tap('nextayah');assert 'Ayat 2' in t.locator('body').inner_text()
     visit('guide/wudu');tap('nextstep');assert 'Basuh seluruh' in t.locator('body').inner_text()
+    visit('pictures')
+    for n in range(6):
+        step_name=t.locator('section.ibadah h2').inner_text()
+        t.get_by_role('img',name=step_name,exact=True).click()
+        assert t.locator('.picture-tip').inner_text().startswith('Betul')
+        tap('nextpicture')
+    t.locator('.faith-cards').wait_for()
     visit('dictionary');t.locator('#query').fill('qianbi')
     assert t.locator('#results button').count()>=1
     visit('daily/0/0');tap('continue');tap('leave')
