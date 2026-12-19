@@ -15,6 +15,14 @@ A Mandarin-first learning centre for a family preparing for SJK(C) in Malaysia. 
 | --- | --- |
 | ![Home at 390 pixels](docs/phone.png) | ![First greeting](docs/mandarin.png) |
 
+## Maths and family practice
+
+- Open [Maths lab](https://afisyarani.github.io/audelia-learning/#math) or the Maths card on Today. Tap operations to include or remove them. The tick marks show what will be in the set. Choose 1–4 digits for each number and 5, 10, 15 or 20 questions. Subtraction stays non-negative and division gives whole answers. With only single-digit division there are six distinct facts before repetition.
+- Try **× and ÷** for two digits by one. **Challenge** mixes three digits by two. Choose **Practice** for hints and instant feedback, or **Quiz** for corrections at the end. Use the keypad, keyboard or multiple choice. Switch between vertical and horizontal layouts for addition, subtraction and multiplication. Division uses a horizontal layout. A scratchpad is available for working out each answer. Drawings clear when the question view changes.
+- For one table, expand **Times tables** and choose 2–12. Each set covers all twelve facts in multiplication or division. **Print worksheet** makes a fresh set using the main settings, with the answers on a separate page.
+- **Retry mistakes** gives another chance in practice mode. **Last score** shows the last ten sets, plus totals by operation across attempts including retries. Parents can filter by date. Practice and the daily trail have separate unfinished sets. The profile remembers the most recent settings. A new set replaces the unfinished one in that mode.
+- Open [Solat & wuduk](https://afisyarani.github.io/audelia-learning/#faith) for illustrated steps. Pick a prayer and use the step list to jump to a rakaat. Toggle **Arab**, **Rumi** and **Maksud** for recall. The guides save the last step separately for wuduk and each prayer. **Cari gambar** is a picture-matching exercise to try together. The drawings are simplified. Ask a teacher to demonstrate posture and pronunciation.
+
 ## Parent guide
 
 - **Today** starts a flexible plan. Select another day from the path whenever you like. Completion advances only when you choose **Next day**. Durations are suggested time budgets. Read, play or take a break as needed.
@@ -24,11 +32,11 @@ A Mandarin-first learning centre for a family preparing for SJK(C) in Malaysia. 
 - Under **Learning settings & worksheets** choose minutes, weekly goals, difficulty by subject and school words. Use the optional placement activity for a starting point, or leave levels on Auto. Print practice sheets and answer keys through the browser print dialogue.
 - Under **Profiles** add a nickname. Tap the avatar to switch. Activities save locally in this browser. Use **Backups & old progress** to export a private JSON file before clearing data or changing devices. Import on the second device and select the imported profile. A CSV is a report, not a restorable backup.
 - On the original device and site address, choose the right profile and use **Import original activity saves** once. The original unprefixed records remain intact. Existing profile-specific legacy saves take priority. Legacy stars, artwork and book completions stay separate from new assessment scores. Standalone activities do not send a score into the lesson engine.
-- **Faith** is for adult-guided practice. The seven new Arabic selections use Tanzil text. A parent can select a local recording of the displayed ayah and repeat it. The recording stays on the device for that view only. No reciter audio is bundled and no score is assigned for recitation. The original doa library remains available as a separate family resource.
+- **Solat & wuduk** is for adult-guided practice. The seven surahs pair unmodified Tanzil Arabic text with Rumi and brief Malay explanations. A parent can select a local recording of the displayed ayah or surah and repeat it. The recording stays on the device for that view only. No reciter audio is bundled and no score is assigned for recitation. The original doa library remains available as a separate family resource.
 
 ### Offline on a phone or iPad
 
-Open the secured site online in Safari or Chrome and wait for **Offline ready**. On iPhone or iPad, choose Share → Add to Home Screen. Open the installed app online once and check the status there too. Each browser or installed app can have a different store. Try a lesson in airplane mode before travelling. Use **Parents → Offline & family sync → Verify & repair downloads** online if files were evicted. The whole course is a single download of about 5.5 MB. Closing all app windows lets a newly installed version take over. Progress lives outside the cache.
+Open the secured site online in Safari or Chrome and wait for **Offline ready**. On iPhone or iPad, choose Share → Add to Home Screen. Open the installed app online once and check the status there too. Each browser or installed app can have a different store. Try a lesson in airplane mode before travelling. Use **Parents → Offline & family sync → Verify & repair downloads** online if files were evicted. The whole course is a single download of about 5.5 MB. On an older installation, open online to let the updated pack download, then reload the page or reopen the installed app. Progress lives outside the cache.
 
 Classroom and dictionary audio is bundled synthetic Mandarin. It is a practice aid that may mispronounce a tone or word. Whole stories and other spoken prompts use available device voices. For those activities a family member can read aloud when the required voice is unavailable.
 

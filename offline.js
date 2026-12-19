@@ -1,6 +1,6 @@
 const PACK = {
-  "id": "a5d0f590c8d53b24",
-  "bytes": 5457347,
+  "id": "99e8a0bfee9cf9e7",
+  "bytes": 5541645,
   "files": [
     [
       "alif-ba-ta.html",
@@ -56,11 +56,11 @@ const PACK = {
     ],
     [
       "index.html",
-      "6d597e40057d72d2c97525f121f4c0a18c6bb9049c57774ac2d60fbfc32c7fc8"
+      "a0ff261e48ee9c7a735e68f1d62071a3196d9e4f61e5a2ebf45eb4dd4989f541"
     ],
     [
       "islamic.html",
-      "45c053a699da35c0373d5d985b3d384fba9fe875542e9ee32888aaefc6a918bb"
+      "ceaa362f6b06675671999d5d4cde079e2ec61954a67b9f6e1450864cfb9faba8"
     ],
     [
       "logic.html",
@@ -72,7 +72,7 @@ const PACK = {
     ],
     [
       "math.html",
-      "8a1cc4065c8d9a809e42bb14a87f3b514389d4a33f580c44bb2457102887ad0e"
+      "cbf1cefbfdeccc4cbf3c4714a509c028aae4aa9ed98afcfba9180c7ca3bedc4e"
     ],
     [
       "memory.html",
@@ -104,7 +104,7 @@ const PACK = {
     ],
     [
       "surah-doa.html",
-      "98b6b94551a75bd1fa771d3ab9414f966a0ab5bf008f78adac1b2278f413e433"
+      "ef4c8c714fd23e56762ea49f5d070366b1e2a86877a7e2453a9bab6cbd275e1c"
     ],
     [
       "world/NOTICES.txt",
@@ -116,7 +116,7 @@ const PACK = {
     ],
     [
       "world/app.js",
-      "670de50177d48e27d655e569e84b07bf3d139a0b06dff887ec4547389cd2f061"
+      "2334c9163d7fceb33f768b4f47c4eaf74e1b75533a6df261f8e1bc45cb2e664f"
     ],
     [
       "world/bank.json",
@@ -132,7 +132,15 @@ const PACK = {
     ],
     [
       "world/course.js",
-      "0a4c33c41d91c8946dce5960defab945932ff3fbbcecdc360b2ee17f799106a3"
+      "ada73f3feada3698745c01492bf0433b35aa214e1a763cc3bbef19f7924e9d52"
+    ],
+    [
+      "world/diagrams.js",
+      "aace5d450ec7eadb4e2a06ff35da43731060b8203fa75fef62cc446fe21c8f70"
+    ],
+    [
+      "world/faith.js",
+      "3facefaf1348421c844b11d446a7ee0b8778fbddb53648ef2cf47e67fa95c81f"
     ],
     [
       "world/flags.json",
@@ -141,6 +149,14 @@ const PACK = {
     [
       "world/icons.js",
       "4160eebb736deb84b8535e48dcece8e0bc00b108e374317e58e6cd501dc32919"
+    ],
+    [
+      "world/lessons.css",
+      "0a21831851c023937deac3533e8b0f97bdb31b061a64d9a16f4106abd28b69fc"
+    ],
+    [
+      "world/maths.js",
+      "ee6bd5ceb1c1ee8715558081cea88adca7cf08077f5b3301621e536286012764"
     ],
     [
       "world/media/amiri.woff2",
@@ -179,8 +195,16 @@ const PACK = {
       "ebcde4d976ffda0a068f1e1d5bdfd9e0cf3060c1f64b4a8bd40beb6e046d7332"
     ],
     [
+      "world/numbers.js",
+      "8e8fc0d85c7c654f172f7275849067226c5514cfd2d97477959e1790d2e1a31e"
+    ],
+    [
       "world/panda.svg",
       "89074b3742be46ae5558aaf14a208ed35e7055eb05302de9ee484fce20f2e66d"
+    ],
+    [
+      "world/recitations.js",
+      "007dba7204d98ae0a46746a6e099cab29d2f4840880107a1f2b932d0c9f9505d"
     ],
     [
       "world/store.js",

@@ -101,34 +101,6 @@ export const languageTasks = [
   'Blend the sound groups. Use the word in a sentence.',
   'Gabungkan suku kata. Bina satu ayat.',
 ]
-export const prayers = [
-  'Subuh · 2',
-  'Zohor · 4',
-  'Asar · 4',
-  'Maghrib · 3',
-  'Isyak · 4',
-]
-export const wudu = [
-  'Niat dalam hati ketika mula membasuh muka.',
-  'Basuh seluruh muka.',
-  'Basuh kedua-dua tangan hingga termasuk siku.',
-  'Sapu air pada sebahagian kepala.',
-  'Basuh kedua-dua kaki hingga termasuk buku lali.',
-  'Tertib. Ikut urutan ini bersama ibu atau ayah.',
-]
-export const salat = [
-  'Bersuci, tutup aurat, pastikan masuk waktu dan menghadap kiblat.',
-  'Berdiri jika mampu. Niat dalam hati ketika takbiratul ihram.',
-  'Baca Al-Fatihah.',
-  'Rukuk dan berhenti seketika dengan tenang.',
-  'Iktidal dengan tenang.',
-  'Sujud pertama dengan tenang.',
-  'Duduk antara dua sujud dengan tenang.',
-  'Sujud kedua dengan tenang.',
-  'Bangun untuk rakaat seterusnya sehingga cukup bilangan rakaat. Ikut bimbingan ibu atau ayah untuk tahiyat awal.',
-  'Duduk tahiyat akhir. Baca tahiyat akhir dan selawat ke atas Nabi Muhammad SAW.',
-  'Beri salam pertama. Lakukan semua rukun dengan tertib.',
-]
 export const levels = ['Foundation', 'School-ready', 'Year 1', 'Stretch']
 export const order = ['Mandarin', 'Maths', 'Reading', 'Discovery']
 export function plan(d) {

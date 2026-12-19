@@ -40,7 +40,9 @@ async function fill(repair, port) {
   }
   return { ok: true, size: (PACK.bytes / 1000000).toFixed(1) }
 }
-self.addEventListener('install', (event) => event.waitUntil(fill(true)))
+self.addEventListener('install', (event) =>
+  event.waitUntil(fill(true).then(() => self.skipWaiting())),
+)
 self.addEventListener('activate', (event) =>
   event.waitUntil(
     (async () => {
